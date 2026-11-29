@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
-const V = '4';
+const V = '5';
 const stage = document.getElementById('stage');
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -392,4 +392,6 @@ function loop(now){
   controls.update(); renderer.render(scene,camera);
   if(first && pending===0){ first=false; document.getElementById('loading').classList.add('done'); window.__ready=true; }
 }
+// v5: 給 extras（色彩計劃試套、截圖）用的掛鉤
+window.__gr={camera,controls,go,ORD,ground,rim,mats:{marble,leafM,leafS,pPink,pCoral,pRed,pOrange,pGold}};
 go('all'); tween.d=1; requestAnimationFrame(loop);
