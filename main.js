@@ -16,11 +16,11 @@ const scene = new THREE.Scene();
 {
   const c = document.createElement('canvas'); c.width = 4; c.height = 256;
   const g = c.getContext('2d'); const gr = g.createLinearGradient(0,0,0,256);
-  gr.addColorStop(0,'#ffd6e4'); gr.addColorStop(0.55,'#ffe9ef'); gr.addColorStop(1,'#ffd9c4');
+  gr.addColorStop(0,'#B5D99C'); gr.addColorStop(0.55,'#DDEFCB'); gr.addColorStop(1,'#EEF7E3');
   g.fillStyle = gr; g.fillRect(0,0,4,256);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scene.background = t;
 }
-scene.fog = new THREE.Fog(0xffe4ec, 40, 90);
+scene.fog = new THREE.Fog(0xDDEFCB, 40, 90);
 
 const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.05, 200);
 camera.position.set(0, 7, 24);

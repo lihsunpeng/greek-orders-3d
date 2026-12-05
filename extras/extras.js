@@ -75,7 +75,7 @@ function close(){
 window.XEXTRAS = { open, close, lbOpen, lbClose };
 
 /* ---------- motion ---------- */
-const FOOT = '<svg viewBox="0 0 20 34" aria-hidden="true"><ellipse cx="10" cy="20" rx="7" ry="11" fill="#F894BB"/><circle cx="4.5" cy="5.5" r="2.4" fill="#ED6578"/><circle cx="9" cy="3.2" r="2.6" fill="#ED6578"/><circle cx="13.8" cy="4.4" r="2.3" fill="#ED6578"/><circle cx="17" cy="8" r="1.9" fill="#ED6578"/></svg>';
+const FOOT = '<svg viewBox="0 0 20 34" aria-hidden="true"><ellipse cx="10" cy="20" rx="7" ry="11" fill="#8FC878"/><circle cx="4.5" cy="5.5" r="2.4" fill="#2F7D3A"/><circle cx="9" cy="3.2" r="2.6" fill="#2F7D3A"/><circle cx="13.8" cy="4.4" r="2.3" fill="#2F7D3A"/><circle cx="17" cy="8" r="1.9" fill="#2F7D3A"/></svg>';
 function motionStage(m){
   const W = m.W, H = m.H, pc = (v, d) => (v / d * 100).toFixed(2) + '%';
   const layers = m.layers.map(l => `<div class="mlayer ${l.kind==='bob'?'bob':'sway'}" style="left:${pc(l.x,W)};top:${pc(l.y,H)};width:${pc(l.w,W)};height:${pc(l.h,H)};--a:${l.a||4}deg;--d:${l.d||3.6}s;--dl:${l.dl||0}s;--b:${l.b||3}px;--dx:${l.dx||0}px;transform-origin:${l.pivotX||50}% ${l.pivotY==null?(l.kind==='bob'?85:0):l.pivotY}%"><img src="${base}${esc(l.file)}" alt="" decoding="async"></div>`).join('');
@@ -84,7 +84,7 @@ function motionStage(m){
   let petals = '';
   for (let i = 0; i < (m.petals||0); i++) petals += `<i class="mpetal" style="left:${(8 + (i * 37) % 86)}%;--d:${6 + (i % 4)}s;--dl:${(i * 1.3).toFixed(1)}s;--dx:${(i % 2 ? 1 : -1) * (20 + i * 4)}px;${i%3===2?'background:var(--x4)':''}"></i>`;
   const g = 61.8;
-  const grid = `<svg class="mgrid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#EA3C3C" stroke-width=".35"><line x1="0" y1="${g}" x2="100" y2="${g}"/><line x1="${g}" y1="0" x2="${g}" y2="${g}"/><line x1="${g}" y1="${g*0.382}" x2="100" y2="${g*0.382}"/><line x1="${g + (100-g)*0.618}" y1="${g*0.382}" x2="${g + (100-g)*0.618}" y2="${g}"/><line x1="0" y1="${g + (100-g)*0.618}" x2="100" y2="${g + (100-g)*0.618}"/></g></svg>`;
+  const grid = `<svg class="mgrid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#1B5E2E" stroke-width=".35"><line x1="0" y1="${g}" x2="100" y2="${g}"/><line x1="${g}" y1="0" x2="${g}" y2="${g}"/><line x1="${g}" y1="${g*0.382}" x2="100" y2="${g*0.382}"/><line x1="${g + (100-g)*0.618}" y1="${g*0.382}" x2="${g + (100-g)*0.618}" y2="${g}"/><line x1="0" y1="${g + (100-g)*0.618}" x2="100" y2="${g + (100-g)*0.618}"/></g></svg>`;
   return `<div class="mstage" id="mstage" role="img" aria-label="${esc(m.alt||'')}"><div class="mimg"><img class="mbg" src="${base}${esc(m.bg)}" alt="" decoding="async">${glows}${layers}${steps}${petals}</div><div class="mband"><p class="mt">${esc(m.titleZh)}</p><p class="ms">${esc(m.sub)}</p><button type="button" class="mcta" id="mcta">${esc(m.cta)} ›</button></div>${grid}</div>`;
 }
 function guideHtml(){
@@ -193,7 +193,7 @@ function mindSvg(M){
     const lw = Math.max(110, (b.zh.length * 19) + 24);
     const lx = p.side > 0 ? mx : mx - lw;
     if (b.img) texts += thumb(lx + lw / 2, my - 58, 30, b, b.color, b.zh);
-    texts += `<g><rect x="${lx}" y="${my - 22}" width="${lw}" height="44" rx="22" fill="#fff" stroke="${b.color}" stroke-width="4"/><text x="${lx + lw/2}" y="${my - 1}" text-anchor="middle" font-size="18" font-weight="800" fill="${b.text||'#5b2333'}">${esc(b.zh)}</text><text x="${lx + lw/2}" y="${my + 15}" text-anchor="middle" font-size="10.5" fill="#a0586c">${esc(b.en)}</text></g>`;
+    texts += `<g><rect x="${lx}" y="${my - 22}" width="${lw}" height="44" rx="22" fill="#fff" stroke="${b.color}" stroke-width="4"/><text x="${lx + lw/2}" y="${my - 1}" text-anchor="middle" font-size="18" font-weight="800" fill="${b.text||'#1F3A1B'}">${esc(b.zh)}</text><text x="${lx + lw/2}" y="${my + 15}" text-anchor="middle" font-size="10.5" fill="#2F4D2A">${esc(b.en)}</text></g>`;
     const k = b.kids.length, gap = IM ? 60 : 36;
     const sx = p.side > 0 ? lx + lw : lx;
     kidsPos[i] = [];
@@ -206,15 +206,15 @@ function mindSvg(M){
       const kx2 = kx1 + p.side * tw;
       paths += `<path d="M${sx},${my} C${sx + p.side * 18},${my} ${kx0},${ky} ${kx1},${ky} L${kx2},${ky}" stroke="${b.color}" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".9"/>`;
       if (ko) texts += thumb(kx1 + p.side * 28, ky, 24, ko, b.color, kid);
-      texts += `<text x="${p.side > 0 ? kx1 + 4 + off : kx1 - 4 - off}" y="${ky - 6}" text-anchor="${p.side > 0 ? 'start' : 'end'}" font-size="15" fill="#5b2333">${esc(kid)}</text>`;
+      texts += `<text x="${p.side > 0 ? kx1 + 4 + off : kx1 - 4 - off}" y="${ky - 6}" text-anchor="${p.side > 0 ? 'start' : 'end'}" font-size="15" fill="#1F3A1B">${esc(kid)}</text>`;
       kidsPos[i][j] = { x: (kx1 + p.side * off + kx2) / 2, y: ky };
     });
   });
   let links = '';
-  (M.links||[]).forEach(L => { const a = (kidsPos[L[0]]||[])[L[1]], b = (kidsPos[L[2]]||[])[L[3]]; if (!a || !b) return; const mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - 70; links += `<path d="M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}" stroke="#a0586c" stroke-width="1.6" stroke-dasharray="5 5" fill="none" opacity=".7"/><text x="${mx}" y="${(a.y + b.y) / 4 + my / 2 - 6}" text-anchor="middle" font-size="12" fill="#a0586c" font-style="italic" paint-order="stroke" stroke="#fffdfd" stroke-width="4">${esc(L[4]||'')}</text>`; });
+  (M.links||[]).forEach(L => { const a = (kidsPos[L[0]]||[])[L[1]], b = (kidsPos[L[2]]||[])[L[3]]; if (!a || !b) return; const mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - 70; links += `<path d="M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}" stroke="#2F4D2A" stroke-width="1.6" stroke-dasharray="5 5" fill="none" opacity=".7"/><text x="${mx}" y="${(a.y + b.y) / 4 + my / 2 - 6}" text-anchor="middle" font-size="12" fill="#2F4D2A" font-style="italic" paint-order="stroke" stroke="#fffdfd" stroke-width="4">${esc(L[4]||'')}</text>`; });
   const cw = Math.max(220, M.center.length * 26 + 40);
   const center = `<g><ellipse cx="${cx}" cy="${cy}" rx="${cw/2}" ry="58" fill="url(#xcg)" stroke="#fff" stroke-width="5"/><text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">${esc(M.center)}</text><text x="${cx}" y="${cy + 24}" text-anchor="middle" font-size="13" fill="#fff">${esc(M.centerEn||'')}</text></g>`;
-  return `<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(M.center)} 心智圖 Mind map" font-family="inherit"><defs><linearGradient id="xcg" x1="0" x2="1"><stop offset="0" stop-color="#F894BB"/><stop offset="1" stop-color="#ED6578"/></linearGradient></defs>${links}${paths}${texts}${center}</svg>`;
+  return `<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(M.center)} 心智圖 Mind map" font-family="inherit"><defs><linearGradient id="xcg" x1="0" x2="1"><stop offset="0" stop-color="#8FC878"/><stop offset="1" stop-color="#2F7D3A"/></linearGradient></defs>${links}${paths}${texts}${center}</svg>`;
 }
 function mindHtml(){
   const M = C.mind;
