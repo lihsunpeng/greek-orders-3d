@@ -1,4 +1,4 @@
-:root{--p1:#8FC878;--p2:#2F7D3A;--p3:#1B5E2E;--p4:#F6925A;--ink:#2B4A2E;--cream:#EEF7E3;
+:root{--p1:#8FC878;--p2:#2F7D3A;--p3:#1B5E2E;--p4:#E0A85C;--ink:#2B4A2E;--cream:#EEF7E3;
 --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;width:100%;overflow:hidden;background:#B5D99C;color:var(--ink);

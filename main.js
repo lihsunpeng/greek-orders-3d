@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
-const V = '5';
+const V = '6';
 const stage = document.getElementById('stage');
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -12,7 +12,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 stage.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-// pink sky gradient
+// sage-green sky gradient
 {
   const c = document.createElement('canvas'); c.width = 4; c.height = 256;
   const g = c.getContext('2d'); const gr = g.createLinearGradient(0,0,0,256);
@@ -32,35 +32,35 @@ controls.maxPolarAngle = Math.PI*0.495;
 controls.zoomSpeed = 1.1; controls.rotateSpeed = 0.8;
 controls.update();
 
-scene.add(new THREE.HemisphereLight(0xfff4f7, 0xf6a9b9, 1.15));
+scene.add(new THREE.HemisphereLight(0xfff8ee, 0xa7d3f2, 1.15));
 const sun = new THREE.DirectionalLight(0xfff1e0, 2.2);
 sun.position.set(9, 16, 11); sun.castShadow = true;
 sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera, {left:-19,right:19,top:14,bottom:-6,near:1,far:50});
 sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.02;
 scene.add(sun);
-const fill = new THREE.DirectionalLight(0xffd8e6, 0.6); fill.position.set(-10, 6, -6); scene.add(fill);
+const fill = new THREE.DirectionalLight(0xd6eaf8, 0.6); fill.position.set(-10, 6, -6); scene.add(fill);
 
 const marble = new THREE.MeshStandardMaterial({color:0xfbf2ec, roughness:0.62, metalness:0.0});
 const marbleD = new THREE.MeshStandardMaterial({color:0xf7e8e0, roughness:0.65, side:THREE.DoubleSide});
 const leafM = new THREE.MeshStandardMaterial({color:0x7fb069, roughness:0.55, side:THREE.DoubleSide});
 const leafS = new THREE.MeshStandardMaterial({color:0xa9cf8a, roughness:0.6, side:THREE.DoubleSide});
-const pPink = new THREE.MeshStandardMaterial({color:0xF894BB, roughness:0.5});
-const pCoral = new THREE.MeshStandardMaterial({color:0xED6578, roughness:0.5});
-const pRed = new THREE.MeshStandardMaterial({color:0xEA3C3C, roughness:0.5});
-const pOrange = new THREE.MeshStandardMaterial({color:0xF6925A, roughness:0.5});
+const pPink = new THREE.MeshStandardMaterial({color:0x7DB8E8, roughness:0.5});
+const pCoral = new THREE.MeshStandardMaterial({color:0xE8A04A, roughness:0.5});
+const pRed = new THREE.MeshStandardMaterial({color:0xC8553D, roughness:0.5});
+const pOrange = new THREE.MeshStandardMaterial({color:0xE0A85C, roughness:0.5});
 const pGold = new THREE.MeshStandardMaterial({color:0xE9A84C, roughness:0.35, metalness:0.35});
 const sideP = (side)=>[side,side,marble,marble,side,side]; // box: paint the 4 sides
 
 function shade(m){ m.traverse(o=>{ if(o.isMesh){o.castShadow=true; o.receiveShadow=true;} }); return m; }
 
 // ---------- ground ----------
-const ground = new THREE.Mesh(new THREE.CylinderGeometry(17, 17.6, 0.6, 96), new THREE.MeshStandardMaterial({color:0xfbc3d4, roughness:0.9}));
+const ground = new THREE.Mesh(new THREE.CylinderGeometry(17, 17.6, 0.6, 96), new THREE.MeshStandardMaterial({color:0xe4edd6, roughness:0.9}));
 ground.position.y = -0.3; ground.receiveShadow = true; scene.add(ground);
-const rim = new THREE.Mesh(new THREE.TorusGeometry(17.3, 0.25, 12, 120), new THREE.MeshStandardMaterial({color:0xF894BB, roughness:0.7}));
+const rim = new THREE.Mesh(new THREE.TorusGeometry(17.3, 0.25, 12, 120), new THREE.MeshStandardMaterial({color:0x7DB8E8, roughness:0.7}));
 rim.rotation.x = Math.PI/2; rim.position.y = 0.0; scene.add(rim);
 // puffy clouds
-const cloudM = new THREE.MeshStandardMaterial({color:0xffffff, roughness:1, emissive:0xffe6ee, emissiveIntensity:0.35});
+const cloudM = new THREE.MeshStandardMaterial({color:0xffffff, roughness:1, emissive:0xeef7e3, emissiveIntensity:0.35});
 function cloud(x,y,z,s){ const g=new THREE.Group(); [[0,0,0,1],[1,0.1,0,0.8],[-1,0,0,0.75],[0.4,0.5,0,0.7],[-0.5,0.45,0,0.6]].forEach(([a,b,c,r])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),cloudM);m.position.set(a,b,c);g.add(m)}); g.position.set(x,y,z); g.scale.setScalar(s); scene.add(g); return g; }
 const clouds=[cloud(-14,11,-18,2.2),cloud(12,13,-22,2.6),cloud(2,15,-28,2),cloud(-24,8,-10,1.8),cloud(24,9,-8,1.7)];
 
@@ -207,10 +207,10 @@ function corinthian(){
 // ---------- labels & figure cards ----------
 function label(zh,en){
   const c=document.createElement('canvas'); c.width=512; c.height=176; const x=c.getContext('2d');
-  x.fillStyle='#ffffff'; x.strokeStyle='#F894BB'; x.lineWidth=12;
+  x.fillStyle='#ffffff'; x.strokeStyle='#7DB8E8'; x.lineWidth=12;
   const r=70; x.beginPath(); x.roundRect(8,8,496,160,r); x.fill(); x.stroke();
-  x.fillStyle='#ED6578'; x.font='800 64px "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif'; x.textAlign='center'; x.fillText(zh,256,88);
-  x.fillStyle='#b45a74'; x.font='600 38px sans-serif'; x.fillText(en,256,142);
+  x.fillStyle='#E8A04A'; x.font='800 64px "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif'; x.textAlign='center'; x.fillText(zh,256,88);
+  x.fillStyle='#2F7D3A'; x.font='600 38px sans-serif'; x.fillText(en,256,142);
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4;
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthWrite:false})); s.scale.set(2.2,0.76,1); return s;
 }
@@ -231,8 +231,8 @@ function figureCard(src, cap, H, aspect){
   [0.025,0.05].forEach((dz,k)=>{const sil=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex,color:k?0x5a2333:0x8a3a4a,alphaTest:0.92,side:THREE.DoubleSide})); sil.position.z=-dz; sil.scale.set(1.004+k*0.004,1.002,1); g.add(sil);});
   g.position.y=h/2+0.16;
   const wrap=new THREE.Group(); wrap.add(g);
-  const st=new THREE.Mesh(new THREE.CylinderGeometry(w*0.42+0.25,w*0.42+0.35,0.16,40),new THREE.MeshStandardMaterial({color:0xF6925A,roughness:0.6})); st.position.y=0.08; st.receiveShadow=true; st.castShadow=true; wrap.add(st);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(w*0.42+0.3,0.05,10,48),new THREE.MeshStandardMaterial({color:0xF894BB,roughness:0.5})); ring.rotation.x=Math.PI/2; ring.position.y=0.16; wrap.add(ring);
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(w*0.42+0.25,w*0.42+0.35,0.16,40),new THREE.MeshStandardMaterial({color:0xE0A85C,roughness:0.6})); st.position.y=0.08; st.receiveShadow=true; st.castShadow=true; wrap.add(st);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(w*0.42+0.3,0.05,10,48),new THREE.MeshStandardMaterial({color:0x7DB8E8,roughness:0.5})); ring.rotation.x=Math.PI/2; ring.position.y=0.16; wrap.add(ring);
   const cl=label(cap[0],cap[1]); cl.scale.set(1.9,0.65,1); cl.position.y=h+0.75; wrap.add(cl);
   wrap.userData.card=g; return wrap;
 }

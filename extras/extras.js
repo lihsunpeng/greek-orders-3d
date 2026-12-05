@@ -127,10 +127,10 @@ function motionBind(root){
 
 /* ---------- color ---------- */
 function sw(list){ return `<div class="sw">${list.map(c=>`<div class="c"><i style="background:${esc(c.hex)}"></i><span><b>${esc(c.zh||'')}</b> ${esc(c.en||'')}<br>${esc(c.hex)}${c.role?` · ${esc(c.role)}`:''}</span></div>`).join('')}</div>`; }
-function mock(p){ const L = C.color.mockLabels || ['地球 Globe','導覽 Tour','下一站 ▶']; return `<div class="mock" style="background:${esc(p.bg||'#fff6f3')}"><div><span class="mt1" style="border-color:${esc(p.p1)};color:${esc(p.p2)}">${esc(C.projectZh)}</span><div class="mb" style="margin-top:6px"><i style="background:${esc(p.p2)}">${esc(L[0])}</i><i style="background:${esc(p.p4)}">${esc(L[1])}</i><i style="background:${esc(p.p3)}">${esc(L[2])}</i></div></div><div class="pin" style="background:${esc(p.p3)}"></div></div>`; }
+function mock(p){ const L = C.color.mockLabels || ['地球 Globe','導覽 Tour','下一站 ▶']; return `<div class="mock" style="background:${esc(p.bg||'#EEF7E3')}"><div><span class="mt1" style="border-color:${esc(p.p1)};color:${esc(p.p2)}">${esc(C.projectZh)}</span><div class="mb" style="margin-top:6px"><i style="background:${esc(p.p2)}">${esc(L[0])}</i><i style="background:${esc(p.p4)}">${esc(L[1])}</i><i style="background:${esc(p.p3)}">${esc(L[2])}</i></div></div><div class="pin" style="background:${esc(p.p3)}"></div></div>`; }
 function colorHtml(){
   const P = C.color;
-  const ink = P.ink || '#6b2a3a', bg = P.bg || '#fff6f3';
+  const ink = P.ink || '#1F3A1B', bg = P.bg || '#EEF7E3';
   const ord = P.main ? [...R.color.filter(r=>r.id===P.main), ...R.color.filter(r=>r.id!==P.main)] : R.color;
   const cards = ord.map((r, i) => { const a = (P.apply||{})[r.id] || {}; const pal = a.palette || {}; const isMain = P.main === r.id; return `<article class="ccard${isMain?' cmain':''}"><h3>${i+1}. ${esc(r.zh)}${isMain?' <span class="cbadge">★ 本專案主架構 Main</span>':''}</h3><div class="meta">${esc(r.en)}｜${esc(r.where)}｜${esc(r.when)}｜${esc(r.who)}</div>
     <div class="strip">${r.palette.map(h=>`<i style="background:${h}" title="${h}"></i>`).join('')}</div>

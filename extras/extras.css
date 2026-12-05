@@ -1,5 +1,5 @@
 /* 共用：會動應用／色彩計劃／心智圖 浮動按鈕與面板（extras kit v1） */
-:root{--x1:var(--p1,#8FC878);--x2:var(--p2,#2F7D3A);--x3:var(--p3,#1B5E2E);--x4:var(--p4,#F6925A);--xink:#1F3A1B;--xbg:#EEF7E3;
+:root{--x1:var(--p1,#8FC878);--x2:var(--p2,#2F7D3A);--x3:var(--p3,#1B5E2E);--x4:var(--p4,#E0A85C);--xink:#1F3A1B;--xbg:#EEF7E3;
 --xsat:env(safe-area-inset-top,0px);--xsab:env(safe-area-inset-bottom,0px);--xsal:env(safe-area-inset-left,0px);--xsar:env(safe-area-inset-right,0px)}
 #xdock{position:fixed;z-index:7;display:flex;gap:6px;align-items:flex-end;font-family:inherit}
 #xdock button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;background:#fff;color:var(--xink);border:3px solid var(--x1);border-radius:999px;box-shadow:0 3px 0 var(--x2);min-height:44px;padding:4px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-weight:800;font-size:13px;white-space:nowrap}
@@ -48,7 +48,7 @@ body.xov-open #xdock{display:none}
 .xbtn.alt{background:#fff;color:var(--xink);border-color:var(--x1);box-shadow:0 3px 0 var(--x2)}
 .xbtn[aria-pressed="true"]{background:linear-gradient(180deg,#ffd0a8,var(--x4));box-shadow:0 3px 0 #d9733d}
 /* motion stage (Threads-style cinemagraph, golden split 61.8 / 38.2) */
-.mstage{position:relative;width:min(100%,560px);aspect-ratio:1/1;margin:6px auto 4px;background:#2a1720;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #5b233333;container-type:inline-size}
+.mstage{position:relative;width:min(100%,560px);aspect-ratio:1/1;margin:6px auto 4px;background:#2a1720;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #1F3A1B33;container-type:inline-size}
 .mimg{position:absolute;left:0;top:0;width:100%;height:61.8%;overflow:hidden}
 .mimg>img.mbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .mlayer{position:absolute;transform-origin:50% 0;will-change:transform;pointer-events:none}
@@ -129,7 +129,7 @@ body.xov-open #xdock{display:none}
 
 /* v1.3 展示走廊導覽小人 */
 .gguide{width:min(100%,820px);margin:6px auto 0}
-.gstage{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#FFF6F3;box-shadow:0 8px 24px #5b233333;border:3px solid #fff}
+.gstage{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#EEF7E3;box-shadow:0 8px 24px #1F3A1B33;border:3px solid #fff}
 @media (max-width:760px){.gstage{aspect-ratio:1/1}}
 .gstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ghud{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
@@ -149,6 +149,6 @@ body.xov-open #xdock{display:none}
 @media (max-width:760px){.ghats{columns:1}}
 
 /* v1.4：色彩計劃主架構（五個架構輪流當主架構） */
-.ccard.cmain{border-color:var(--x3,#1B5E2E)!important;box-shadow:0 0 0 3px #F894BB55}
+.ccard.cmain{border-color:var(--x3,#1B5E2E)!important;box-shadow:0 0 0 3px #7DB8E855}
 .cbadge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:linear-gradient(180deg,#8FC878,#2F7D3A);color:#fff;font-size:11px;font-weight:800;vertical-align:middle}
 .xmain{margin:8px 0;padding:8px 12px;border-radius:14px;background:#EEF7E3;border:2px dashed #8FC878;font-size:14px}

@@ -17,7 +17,7 @@ window.XREFS = {
       id: 'burano',
       zh: '布拉諾島彩色房屋', en: 'Burano, Venetian Lagoon',
       where: '義大利・威尼斯潟湖 Venice, Italy', when: '傳統延續至今 living tradition', who: '島上居民與社區',
-      palette: ['#E4572E', '#F3C13A', '#3F88C5', '#6BBF59', '#F2A1B4'],
+      palette: ['#E4572E', '#F3C13A', '#3F88C5', '#6BBF59', '#7DB8E8'],
       why: '潟湖小島上一戶一色的鮮豔房子，從水上遠看就認得出家；相鄰房子刻意不同色，成了全世界辨識度最高的街景之一。',
       lesson: '「相鄰不同色、整排有節奏」：高彩度可以很多色，但要有規律地輪替。',
       src: [ { t: 'Wikipedia: Burano', u: 'https://en.wikipedia.org/wiki/Burano' } ]
