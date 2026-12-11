@@ -1,4 +1,4 @@
-# 希臘三柱式 3D 檢視器 The Three Greek Orders
+# 希臘五柱式 3D 檢視器 The Five Greek Orders
 
 https://lihsunpeng.github.io/greek-orders-3d/?v=4
 

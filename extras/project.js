@@ -1,8 +1,8 @@
-/* 希臘三柱式 3D：導覽小人／會動應用／色彩計劃／心智圖 資料（extras kit v1.4） */
+/* 希臘五柱式 3D：導覽小人／會動應用／色彩計劃／心智圖 資料（extras kit v1.4） */
 window.XCFG = {
  "base": "extras/",
- "projectZh": "希臘三柱式 3D",
- "projectEn": "The Three Greek Orders",
+ "projectZh": "希臘五柱式 3D",
+ "projectEn": "The Five Greek Orders",
  "guide": {
   "v": 2,
   "three": "assets/three/build/three.module.js",
@@ -246,7 +246,7 @@ window.XCFG = {
    }
   ],
   "petals": 6,
-  "titleZh": "希臘三柱式 3D",
+  "titleZh": "希臘五柱式 3D",
   "sub": "多立克｜愛奧尼克｜柯林斯",
   "cta": "回到 3D 全景 Enter",
   "howRef": [
@@ -500,8 +500,8 @@ window.XCFG = {
   }
  },
  "mind": {
-  "center": "希臘三柱式 3D",
-  "centerEn": "The Three Greek Orders",
+  "center": "希臘五柱式 3D",
+  "centerEn": "The Five Greek Orders",
   "intro": "依博贊心智圖的格式：中心是作品名稱，六條彩色主枝由粗到細往外長，一條線只寫一個關鍵詞；左右平衡，虛線是跨枝關係。每個節點都配上本站 3D 畫面、插畫或照片縮圖，點縮圖可放大。",
   "branches": [
    {
