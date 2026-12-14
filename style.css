@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 #panel{position:fixed;right:calc(12px + var(--sar));top:calc(12px + var(--sat));bottom:calc(12px + var(--sab));width:370px;background:#EEF7E3ee;border:3px solid var(--p1);border-radius:26px;box-shadow:0 6px 0 var(--p2),0 10px 30px #8FC87833;display:flex;flex-direction:column;z-index:6;overflow:hidden}
 #fold{display:none}
 #tabs{display:flex;gap:4px;padding:10px 10px 6px;flex-wrap:wrap}
-#tabs button{flex:1 1 auto;border:2px solid var(--p1);background:#fff;border-radius:14px;padding:6px 4px;font-weight:700;font-size:13px;min-height:36px}
+#tabs button,#tabs a{flex:1 1 auto;text-decoration:none;color:inherit;text-align:center;display:flex;align-items:center;justify-content:center;border:2px solid var(--p1);background:#fff;border-radius:14px;padding:6px 4px;font-weight:700;font-size:13px;min-height:36px}
 #tabs button.on{background:var(--p2);color:#fff;border-color:var(--p2)}
 #body{overflow-y:auto;overflow-x:hidden;padding:4px 14px 16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-size:14px;line-height:1.6}
 #body h2{margin:6px 0 2px;color:var(--p3);font-size:20px}
@@ -55,8 +55,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   #panel.folded #body{display:none}
   #fold{display:block;position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;border:2px solid var(--p1);background:#fff;font-weight:800;z-index:2}
   #tabs{padding-right:50px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  #tabs button{flex:0 0 auto;padding-left:10px;padding-right:10px}
-  #tabs button{font-size:12px;padding:4px 2px;min-height:36px}
+  #tabs button,#tabs a{flex:0 0 auto;padding-left:10px;padding-right:10px}
+  #tabs button,#tabs a{font-size:12px;padding:4px 2px;min-height:36px}
   #hint{bottom:auto;top:calc(160px + var(--sat));font-size:11px;padding:2px 8px}
   #hint span{display:none}
 }
