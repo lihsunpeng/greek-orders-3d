@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   #tabs{padding-right:50px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   #tabs button,#tabs a{flex:0 0 auto;padding-left:10px;padding-right:10px}
   #tabs button,#tabs a{font-size:12px;padding:4px 2px;min-height:36px}
-  #hint{bottom:auto;top:calc(160px + var(--sat));font-size:11px;padding:2px 8px}
+  #hint{bottom:auto;top:calc(160px + var(--sat));font-size:12px;padding:2px 8px}
   #hint span{display:none}
 }
 @media (max-width:760px) and (max-height:700px){
